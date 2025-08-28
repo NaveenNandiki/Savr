@@ -11,7 +11,7 @@ const bodyParser = require('body-parser');
  const firmRoutes = require('./routes/firmRoutes')
 
 const app= express();
-const PORT =4000;
+const PORT = process.env.PORT || 4000;
 dotEnv.config();
 
 app.use(bodyParser.json());
@@ -30,6 +30,6 @@ app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`);
 });
 
-app.use('/home', (req, res) => {
+app.use('/', (req, res) => {
     res.send("<h1>welcome to the home page</h1>");
 });
