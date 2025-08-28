@@ -1,0 +1,35 @@
+const express= require("express");
+const dotEnv= require('dotenv');
+const mongoose= require('mongoose');
+const vendorRoutes = require('./routes/vendorRoutes');
+const productRoutes = require('./routes/productRoutes');
+//const cors=require('cors');
+const path = require('path');
+
+const bodyParser = require('body-parser');
+
+ const firmRoutes = require('./routes/firmRoutes')
+
+const app= express();
+const PORT =4000;
+dotEnv.config();
+
+app.use(bodyParser.json());
+//app.use(bodyParser.urlencoded({ extended: true }));
+
+mongoose.connect(process.env.MONGO_URI)
+.then(()=>console.log("MongoDB connected successfully"))
+.catch((err)=>console.log("MongoDB connection failed", err))
+
+app.use('/vendor',vendorRoutes);
+app.use('/firm', firmRoutes);
+app.use('/product', productRoutes);
+app.use('/uploads', express.static('uploads'));
+
+app.listen(PORT,()=>{
+    console.log(`Server is running on port ${PORT}`);
+});
+
+app.use('/home', (req, res) => {
+    res.send("<h1>welcome to the home page</h1>");
+});
